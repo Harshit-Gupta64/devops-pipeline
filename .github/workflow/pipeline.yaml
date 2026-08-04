@@ -1,0 +1,28 @@
+name: CI Pipeline # name of the workflow
+
+on: #this is a trigger,which will tell which github action will trigger this workflow
+  push: #this is the trigger event, which will trigger this workflow when there is a push on the repository
+    branches: [main] #this workflow will trigger when there is a push on main branch not any other branch
+
+jobs: #this is like a constiner in which multiple actions are exected in seq
+  build: #this is the name of the job, you can give any name to this job
+    runs-on: ubuntu-latest #this is the environment in which this job will run, you can choose any environment
+
+    steps: #this is the steps which will be executed in this job
+      - name: Checkout code #this is the name of the step, you can give any name to this step
+        uses: actions/checkout@v5 #this is pre built action which will checkout the code from the repository
+        
+      - name: Set up Node.js #this is the action which will checkout the code from the repository
+        uses: actions/setup-node@v3
+        with:
+          node-version: '18' #this is the version of node.js which will be used in this job
+
+      - name: Install dependencies
+        run: npm install #this is the command
+      
+      - name: Run tests
+        run : npm test 
+
+
+
+#run is for shell commands, uses is for pre built actions which are available in github actions 
